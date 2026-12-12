@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Jelajah Nusantara – Daftar Wisata & Jadwal</title>
+<meta name="claude:search" content="Aplikasi daftar destinasi wisata Indonesia dengan deskripsi, ilustrasi pemandangan, pencarian, filter kategori, dan kalender untuk menyusun jadwal perjalanan sendiri. Mirip katalog wisata atau travel planner.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f6;--card:#fff;--ink:#10302e;--mute:#5d7573;--line:#dbe5e3;--pri:#136f69;--pri2:#0c4a46;--acc:#f0b429;--on:#fff;--sh:0 1px 2px rgba(16,48,46,.06),0 8px 24px rgba(16,48,46,.07);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1b1a;--card:#122827;--ink:#e7f1ef;--mute:#8fa9a6;--line:#23403e;--pri:#3fb5ac;--pri2:#2a8b84;--on:#06201e;--sh:none}}
+:root[data-theme="dark"]{--bg:#0b1b1a;--card:#122827;--ink:#e7f1ef;--mute:#8fa9a6;--line:#23403e;--pri:#3fb5ac;--pri2:#2a8b84;--on:#06201e;--sh:none}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 'Instrument Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque','Instrument Sans',sans-serif;margin:0;line-height:1.1}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.logo{font:800 20px 'Bricolage Grotesque';letter-spacing:-.02em}
+.logo i{font-style:normal;color:var(--pri)}
+nav{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+nav button{border:0;background:none;padding:7px 16px;border-radius:999px;font-weight:600;color:var(--mute)}
+nav button[aria-selected="true"]{background:var(--pri);color:var(--on)}
+.hero{padding:36px 0 20px}
+.hero h1{font-size:clamp(34px,7vw,64px);font-weight:800;letter-spacing:-.03em;max-width:14ch}
+.hero p{color:var(--mute);max-width:46ch;margin:14px 0 22px;font-size:18px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 240px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:500;color:var(--mute)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:20px;padding:12px 0 60px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:var(--sh);border:1px solid var(--line);display:flex;flex-direction:column;text-align:left;padding:0}
+.card .ph{aspect-ratio:3/2;display:block;width:100%;position:relative}
+.card .ph svg,.modal .ph svg{width:100%;height:100%;display:block}
+.tag{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);color:#10302e;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600}
+.rate{position:absolute;right:12px;top:12px;background:var(--acc);color:#2b2000;border-radius:8px;padding:3px 9px;font-size:13px;font-weight:700}
+.card .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:21px;font-weight:700}
+.loc{color:var(--mute);font-size:14px}
+.card p{margin:2px 0 8px;color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:8px}
+.price{font-weight:600}
+.btn{background:var(--pri);color:var(--on);border:0;border-radius:10px;padding:9px 16px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:50px 0}
+.modal-bg{position:fixed;inset:0;background:rgba(5,20,19,.6);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal-bg.on{display:flex}
+.modal{background:var(--card);width:min(720px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;position:relative}
+@media(min-width:720px){.modal-bg{align-items:center}.modal{border-radius:22px}}
+.modal .ph{aspect-ratio:16/8;position:relative}
+.x{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#10302e;font-size:20px;z-index:2}
+.mb{padding:22px 24px 26px}
+.mb h2{font-size:32px;font-weight:800;letter-spacing:-.02em}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
+.facts div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.facts small{display:block;color:var(--mute);font-size:13px}
+.facts b{font-weight:600}
+.mb ul{padding-left:20px;margin:8px 0 20px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 14px}
+.cal-head h2{font-size:30px}
+.cal-wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;padding-bottom:60px}
+@media(max-width:800px){.cal-wrap{grid-template-columns:1fr}}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--sh)}
+.dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dow span{text-align:center;color:var(--mute);font-size:13px;font-weight:600;padding:6px 0}
+.day{aspect-ratio:1/1;border:1px solid transparent;border-radius:12px;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:500;position:relative}
+.day:hover{background:var(--bg)}
+.day.today{border-color:var(--pri)}
+.day.sel{background:var(--pri);color:var(--on)}
+.day.dim{opacity:.3}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--sh)}
+.panel h3{font-size:20px;margin-bottom:12px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+.f{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px}
+.ev{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);padding:12px 0}
+.ev .t{font:700 15px 'Bricolage Grotesque';min-width:54px;color:var(--pri)}
+.ev .i{flex:1}
+.ev .i small{color:var(--mute);display:block}
+.del{border:0;background:none;color:var(--mute);font-size:18px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:80}
+.toast.on{opacity:1}
+.bar{flex-wrap:wrap}.badge{color:var(--mute);font-size:14px}.modeon{background:var(--acc)!important;color:#2b2000!important;border-color:var(--acc)!important}.danger{color:#c0392b;border-color:#c0392b}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+a.btn{display:inline-block;text-decoration:none}.mb .btn{margin:0 6px 8px 0}.ph img.cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:8px 0 20px}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:zoom-in}.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.th{position:relative}.th img{width:76px;height:76px;object-fit:cover;border-radius:10px;display:block}.rm{position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;border:0;background:#c0392b;color:#fff}#zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:90}#zoom.on{display:flex}#zoom img{max-width:94%;max-height:92%;border-radius:8px}
+[lang=ar] body,[lang=ar] h1,[lang=ar] h2,[lang=ar] h3,[lang=ar] button,[lang=ar] input,[lang=ar] select,[lang=ar] textarea{font-family:'Noto Sans Arabic','Instrument Sans',system-ui,sans-serif}[lang=ar] *{letter-spacing:0!important}[lang=ar] .logo{direction:ltr}
+[dir=rtl] .tag{left:auto;right:12px}[dir=rtl] .rate{right:auto;left:12px}[dir=rtl] .x{right:auto;left:12px}[dir=rtl] .rm{right:auto;left:-6px}[dir=rtl] .card,[dir=rtl] .mb{text-align:right}[dir=rtl] .cal-head .btn:first-child,[dir=rtl] .cal-head .btn:last-child{transform:scaleX(-1)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <div class="logo">Jelajah<i>Nusantara</i></div>
+  <nav role="tablist">
+    <button role="tab" id="tabA" aria-selected="true" onclick="show('explore')">Destinasi</button>
+    <button role="tab" id="tabB" aria-selected="false" onclick="show('plan')">Jadwal <span id="cnt"></span></button>
+  </nav>
+  <button class="btn ghost sm" id="modeBtn" onclick="modeClick()">Mode: Guest</button>
+  <select id="langSel" class="f" style="width:auto;padding:6px 10px" aria-label="Bahasa" onchange="setLang(this.value)"><option value="id">Indonesia</option><option value="en">English</option><option value="ar">العربية</option></select>
+</div></header>
+
+<main class="wrap">
+<section id="explore">
+  <div class="hero">
+    <h1>Temukan tempat yang layak dikunjungi.</h1>
+    <p>Pilih destinasi favorit dari seluruh Indonesia, baca ringkasannya, lalu atur sendiri tanggal keberangkatan di kalender.</p>
+    <div class="tools"><input id="q" class="search" type="search" placeholder="Cari nama atau daerah…" aria-label="Cari destinasi"></div>
+    <div class="tools" id="admin" style="margin-top:12px" hidden><button class="btn sm" onclick="addD()">+ Tambah destinasi</button><button class="btn ghost sm" onclick="restoreDef()">Pulihkan destinasi awal</button><button class="btn ghost sm" onclick="backup()">Cadangkan (unduh)</button><button class="btn ghost sm" onclick="$('rf').click()">Pulihkan cadangan</button><input type="file" id="rf" accept=".json,application/json" hidden onchange="restore(this)"><span class="badge">Mode moderator: kamu bisa mengubah harga dan data destinasi.</span></div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="plan" hidden>
+  <div class="cal-head">
+    <h2 id="mon"></h2>
+    <div><button class="btn ghost sm" onclick="nav(-1)" aria-label="Bulan sebelumnya">‹</button>
+    <button class="btn ghost sm" onclick="goToday()">Hari ini</button>
+    <button class="btn ghost sm" onclick="nav(1)" aria-label="Bulan berikutnya">›</button></div>
+  </div>
+  <div class="cal-wrap">
+    <div class="cal"><div class="dow"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div><div class="days" id="days"></div></div>
+    <div class="panel">
+      <h3 id="selLbl"></h3>
+      <div id="evs"></div>
+      <h3 style="margin-top:22px">Tambah jadwal</h3>
+      <label for="fd">Destinasi</label><select id="fd" class="f"></select>
+      <label for="ft">Jam</label><input id="ft" class="f" type="time" value="08:00">
+      <label for="fn">Catatan</label><textarea id="fn" class="f" rows="2" placeholder="Contoh: pesan tiket, bawa jaket"></textarea>
+      <button class="btn" style="margin-top:14px;width:100%" onclick="addEv()">Simpan jadwal</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="modal-bg" id="mbg" onclick="if(event.target===this)closeM()"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<div id="zoom" onclick="this.classList.remove('on')"><img alt=""></div>
+
+<script>
+const D=[
+{id:'bromo',n:'Gunung Bromo',r:'Jawa Timur',c:'Gunung',s:4.9,p:'Rp 35.000',best:'Mei – Okt',dur:'1–2 hari',t:'mount',cl:['#2b3a67','#f58f6d','#ffd9a0'],d:'Lautan pasir dan kawah aktif di tengah kaldera Tengger. Datang sebelum subuh untuk melihat matahari terbit dari Penanjakan.',h:['Sunrise di Penanjakan','Berkuda melintasi lautan pasir','Mendaki tangga kawah Bromo']},
+{id:'borobudur',n:'Candi Borobudur',r:'Magelang, Jawa Tengah',c:'Budaya',s:4.8,p:'Rp 50.000',best:'Apr – Sep',dur:'Setengah hari',t:'temple',cl:['#6b4f8a','#f2a65a','#fbe3b0'],d:'Candi Buddha terbesar di dunia dari abad ke-9, dengan sembilan teras dan lebih dari 500 arca Buddha.',h:['Naik ke stupa induk','Relief naratif sepanjang lorong','Sunrise di Punthuk Setumbu']},
+{id:'raja',n:'Raja Ampat',r:'Papua Barat Daya',c:'Pantai',s:5.0,p:'Rp 1.000.000',best:'Okt – Apr',dur:'4–6 hari',t:'islands',cl:['#0a6f9e','#5fd0d6','#d8fff4'],d:'Gugusan pulau karst di atas salah satu terumbu karang paling beragam di dunia. Surga bagi penyelam dan pecinta laut.',h:['Menyelam di Cape Kri','Puncak Wayag','Snorkeling bersama pari manta']},
+{id:'ubud',n:'Tegallalang',r:'Ubud, Bali',c:'Alam',s:4.6,p:'Rp 15.000',best:'Apr – Okt',dur:'Setengah hari',t:'terrace',cl:['#3f8f5b','#bfe08a','#fff1b8'],d:'Sawah bertingkat khas Bali yang diairi sistem subak. Cocok dikombinasikan dengan kafe dan galeri seni di Ubud.',h:['Jalan kaki menyusuri teras','Ayunan di atas lembah','Kopi luwak lokal']},
+{id:'komodo',n:'Labuan Bajo & Komodo',r:'Nusa Tenggara Timur',c:'Pantai',s:4.8,p:'Rp 150.000',best:'Apr – Des',dur:'3 hari',t:'islands',cl:['#b5543a','#f1b27a','#ffe6bf'],d:'Pulau berbukit savana, pantai pasir merah muda, dan habitat asli komodo di Taman Nasional.',h:['Trekking Pulau Padar','Pantai Pink','Bertemu komodo di Rinca']},
+{id:'toba',n:'Danau Toba',r:'Sumatera Utara',c:'Alam',s:4.7,p:'Gratis',best:'Jun – Sep',dur:'2–3 hari',t:'lake',cl:['#2d6f8f','#9fd3c7','#f6f0c8'],d:'Danau vulkanik terbesar di Asia Tenggara dengan Pulau Samosir di tengahnya dan budaya Batak yang kuat.',h:['Desa Tomok & Ambarita','Menyeberang dengan kapal kayu','Air Terjun Sipiso-piso']},
+{id:'rinjani',n:'Gunung Rinjani',r:'Lombok, NTB',c:'Gunung',s:4.9,p:'Rp 150.000',best:'Mei – Sep',dur:'3 hari',t:'mount',cl:['#1f4b6e','#8fc6e0','#f5ead0'],d:'Gunung berapi tertinggi kedua di Indonesia dengan danau kaldera Segara Anak dan pemandangan di atas awan.',h:['Camping di tepi Segara Anak','Summit sebelum subuh','Pemandian air panas']},
+{id:'kawah',n:'Kawah Ijen',r:'Banyuwangi, Jawa Timur',c:'Gunung',s:4.7,p:'Rp 100.000',best:'Apr – Okt',dur:'1 hari',t:'lake',cl:['#26354a','#4fd1c5','#c9fff3'],d:'Kawah belerang dengan danau berwarna tosca dan fenomena api biru yang hanya terlihat dini hari.',h:['Blue fire tengah malam','Penambang belerang tradisional','Danau asam berwarna tosca']}];
+const DEF=JSON.parse(JSON.stringify(D));const cats=()=>['Semua',...new Set(D.map(x=>x.c))];
+let mod=false;const PIN='1234';let coll=null,remoteEmpty=null,ed={photo:'',gal:[]};
+let cat='Semua',q='',ev=[],view=new Date(),sel=iso(new Date());
+view.setDate(1);
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const $=i=>document.getElementById(i);
+let MN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+function scene(x,k){const[a,b,c]=x.cl,g='g'+k;
+let s=`<svg viewBox="0 0 400 267" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustrasi ${x.n}"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".65" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><rect width="400" height="267" fill="url(#${g})"/><circle cx="300" cy="105" r="30" fill="${c}" opacity=".9"/>`;
+if(x.t==='mount')s+=`<path d="M0 200 L90 120 L150 170 L230 70 L300 160 L360 130 L400 170 V267 H0Z" fill="${a}" opacity=".55"/><path d="M0 230 L120 150 L200 200 L290 130 L400 210 V267 H0Z" fill="#10302e" opacity=".75"/><path d="M230 70 L215 100 L245 100Z" fill="#fff" opacity=".8"/>`;
+if(x.t==='temple')s+=`<rect y="215" width="400" height="52" fill="#2e5a3a"/><path d="M80 215 H320 V195 H290 V175 H260 V155 H230 V140 H170 V155 H140 V175 H110 V195 H80Z" fill="#5b4a5e"/><path d="M185 140 Q200 100 215 140Z" fill="#3d3140"/><path d="M0 225 Q100 205 200 225 T400 220 V267 H0Z" fill="#1d4a2e"/>`;
+if(x.t==='islands')s+=`<rect y="170" width="400" height="97" fill="${a}" opacity=".85"/><path d="M20 175 Q60 110 120 160 Q140 175 150 175Z" fill="#1e5a3b"/><path d="M220 175 Q270 95 340 155 Q360 175 370 175Z" fill="#2b7a4f"/><path d="M150 178 Q180 140 210 178Z" fill="#1e5a3b"/><path d="M0 200 Q50 190 100 200 T200 200 T300 200 T400 200" stroke="#fff" stroke-opacity=".5" fill="none" stroke-width="2"/><path d="M0 230 Q50 220 100 230 T200 230 T300 230 T400 230" stroke="#fff" stroke-opacity=".35" fill="none" stroke-width="2"/>`;
+if(x.t==='terrace')s+=`<path d="M0 130 Q100 90 200 120 T400 100 V267 H0Z" fill="#2e7a46"/><path d="M0 160 Q100 135 200 155 T400 140 V267 H0Z" fill="#46a05d"/><path d="M0 195 Q100 175 200 190 T400 180 V267 H0Z" fill="#6cbd6e"/><path d="M0 230 Q100 215 200 225 T400 220 V267 H0Z" fill="#9bd77c"/><path d="M320 150 v-35 M320 122 q10 -12 22 -4 M320 122 q-10 -12 -22 -4" stroke="#1d4a2e" stroke-width="3" fill="none"/>`;
+if(x.t==='lake')s+=`<path d="M0 150 L70 90 L130 140 L210 70 L290 140 L350 100 L400 150 V267 H0Z" fill="#10302e" opacity=".6"/><rect y="165" width="400" height="102" fill="${b}"/><rect y="165" width="400" height="102" fill="${a}" opacity=".55"/><path d="M60 190 Q120 175 180 190 L150 205 H90Z" fill="#10302e" opacity=".5"/><path d="M0 230 Q60 222 120 230 T240 230 T360 230 T400 228" stroke="#fff" stroke-opacity=".4" fill="none" stroke-width="2"/><path d="M270 205 l30 0 l-6 10 h-18z" fill="#f0b429"/>`;
+return s+'</svg>'}
+function render(){if(!cats().includes(cat))cat='Semua';
+const l=D.filter(x=>(cat==='Semua'||x.c===cat)&&(x.n+x.r).toLowerCase().includes(q));
+$('grid').innerHTML=l.length?l.map(x=>`<article class="card"><div class="ph" onclick="openM('${x.id}')" style="cursor:pointer;aspect-ratio:${x.ar||'3/2'}">${cover(x,'c'+x.id)}<span class="tag">${x.c}</span><span class="rate">★ ${x.s.toFixed(1)}</span></div><div class="b"><h3>${x.n}</h3><div class="loc">${x.r}</div><p>${x.d}</p><div class="row"><span class="price">${x.p}</span><span><button class="btn ghost sm" onclick="openM('${x.id}')">Detail</button> ${mod?`<button class="btn ghost sm" onclick="editM('${x.id}')">Ubah</button> `:''}<button class="btn sm" onclick="plan('${x.id}')">Jadwalkan</button></span></div></div></article>`).join(''):'<div class="empty">Tidak ada destinasi yang cocok. Coba kata kunci lain.</div>';
+$('chips').innerHTML=cats().map(c=>`<button class="chip" aria-pressed="${c===cat}" onclick="cat='${c}';render()">${c}</button>`).join('')}
+function openM(id){const x=D.find(v=>v.id===id);
+$('modal').innerHTML=`<div class="ph">${cover(x,'m')}<button class="x" onclick="closeM()" aria-label="Tutup">×</button></div><div class="mb"><h2 id="mt">${x.n}</h2><div class="loc">${x.r}</div><p>${x.d}</p><div class="facts"><div><small>Tiket</small><b>${x.p}</b></div><div><small>Waktu terbaik</small><b>${x.best}</b></div><div><small>Durasi</small><b>${x.dur}</b></div><div><small>Rating</small><b>★ ${x.s.toFixed(1)}</b></div></div><b>Yang bisa dilakukan</b><ul>${x.h.map(i=>`<li>${i}</li>`).join('')}</ul>${gallery(x)}<button class="btn" onclick="plan('${x.id}')">Jadwalkan kunjungan</button> ${mapBtn(x)} ${mod?`<button class="btn ghost" onclick="editM('${x.id}')">Ubah data</button><button class="btn ghost" onclick="$('qf').click()">+ Tambah foto</button><input type="file" id="qf" accept="image/*" multiple hidden onchange="quickAdd('${x.id}',this)">`:''}</div>`;
+$('mbg').classList.add('on')}
+function closeM(){$('mbg').classList.remove('on')}
+function modeClick(){if(mod){mod=false;sync();toast('Mode Guest aktif')}else loginM()}
+function loginM(){$('modal').innerHTML=`<div class="mb"><h2 id="mt">Masuk sebagai moderator</h2><p>Masukkan PIN moderator untuk mengubah data.</p><input id="pin" class="f" type="password" inputmode="numeric" autocomplete="off" onkeydown="if(event.key==='Enter')login()"><p id="perr" style="color:#c0392b;min-height:1.5em;margin:6px 0"></p><button class="btn" onclick="login()">Masuk</button> <button class="btn ghost" onclick="closeM()">Batal</button></div>`;$('mbg').classList.add('on');$('pin').focus()}
+function login(){if($('pin').value===PIN){mod=true;closeM();sync();toast('Mode Moderator aktif')}else $('perr').textContent='PIN salah. Coba lagi.'}
+function sync(){const b=$('modeBtn');b.textContent=mod?'Mode: Moderator (keluar)':'Mode: Guest';b.classList.toggle('modeon',mod);$('admin').hidden=!mod;render()}
+function persist(ids,dels){try{localStorage.setItem('jn-data',JSON.stringify(D))}catch(e){}fillSel();render();cal();remote(ids||[],dels||[])}
+async function remote(ids,dels){if(!coll)return;if(remoteEmpty===null){toast('Data belum selesai dimuat. Coba lagi sebentar lagi.');return}try{if(remoteEmpty){D.forEach((x,i)=>x.o=i);ids=D.map(x=>x.id);remoteEmpty=false}
+for(const id of ids){const x=D.find(v=>v.id===id);if(x)await coll.doc(id).set(JSON.parse(JSON.stringify(x)))}
+for(const id of dels)await coll.doc(id).delete();toast('Tersimpan & dibagikan ke semua pengunjung')}catch(e){toast('Gagal menyimpan ke database ('+((e&&e.code)||'error')+'). Hanya pemilik halaman yang bisa menyimpan.')}}
+async function backup(){if(!mod)return;try{const dl=await claude.use('downloads');if(!dl){toast('Unduhan tidak tersedia di sini');return}await dl.save({filename:'cadangan-jelajah-nusantara.json',data:JSON.stringify({app:'jelajah-nusantara',destinasi:D,jadwal:ev},null,1)});toast('Cadangan siap. Simpan ke Google Drive-mu.')}catch(e){toast('Cadangan dibatalkan')}}
+function restore(inp){if(!mod)return;const f=inp.files[0];inp.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(j.app!=='jelajah-nusantara'||!Array.isArray(j.destinasi)||!j.destinasi.length)throw 0;const old=D.map(x=>x.id);D.splice(0,D.length,...j.destinasi);D.forEach((x,i)=>x.o=i);if(Array.isArray(j.jadwal)){ev=j.jadwal;save()}remoteEmpty=false;persist(D.map(x=>x.id),old.filter(i=>!D.some(x=>x.id===i)));toast('Cadangan dipulihkan')}catch(e){toast('File cadangan tidak valid')}};r.readAsText(f)}
+function cover(x,k){return x.photo?`<img class="cv" data-d="${esc(x.id)}" onerror="imgFail(this)" src="${esc(urlOf(x.photo))}" alt="${esc(x.n)}">`:scene(x,k)}
+function gallery(x){return x.gal&&x.gal.length?`<b>Galeri foto</b><div class="gal">${x.gal.map(i=>`<img src="${esc(urlOf(i))}" alt="Foto ${esc(x.n)}" onerror="imgFail(this)" onclick="zoom(this.src)">`).join('')}</div>`:''}
+function mapBtn(x){const u=x.map&&/^https:\/\//i.test(x.map)?x.map:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.n+' '+x.r);return `<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Lihat di Google Maps</a>`}
+const urls={};function urlOf(id){return urls[id]||'/_blob/'+id}
+function imgFail(el){const x=D.find(v=>v.id===el.dataset.d);if(x&&el.classList.contains('cv')){const h=document.createElement('div');h.innerHTML=scene(x,'f'+Math.random().toString(36).slice(2));el.replaceWith(h.firstChild)}else{el.style.opacity='.25';el.title='Foto tidak dapat dimuat'}}
+function zoom(s){const z=$('zoom');z.querySelector('img').src=s;z.classList.add('on')}
+function phRender(){const th=i=>esc(urlOf(i));$('phs').innerHTML=`<label>Foto sampul</label><div class="thumbs">${ed.photo?`<div class="th"><img src="${th(ed.photo)}" alt=""><button class="rm" onclick="ed.photo='';phRender()" aria-label="Hapus foto sampul">×</button></div>`:'<span class="badge">Memakai ilustrasi bawaan</span>'}</div><input type="file" accept="image/*" onchange="upl(this,'c')"><label>Galeri foto detail</label><div class="thumbs">${ed.gal.map((g,i)=>`<div class="th"><img src="${th(g)}" alt=""><button class="rm" onclick="ed.gal.splice(${i},1);phRender()" aria-label="Hapus foto">×</button></div>`).join('')}</div><input type="file" accept="image/*" multiple onchange="upl(this,'g')"><p class="badge" id="ust">Foto baru tersimpan setelah kamu klik Simpan perubahan.</p>`}
+function shrink(f){return new Promise(res=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>res(b||f),'image/jpeg',.85)};im.onerror=()=>res(f);im.src=URL.createObjectURL(f)})}
+async function upl(inp,k){if(!mod)return;const fs=[...inp.files];if(!fs.length)return;const st=$('ust');st.textContent='Mengunggah…';
+try{const as=await claude.use('assets');if(!as){st.textContent='Unggah foto hanya tersedia untuk pemilik atau editor halaman.';return}
+for(const f of fs){const r=await as.upload(await shrink(f));urls[r.id]=r.url;if(k==='c'){ed.photo=r.id;break}ed.gal.push(r.id)}
+phRender()}catch(e){st.textContent='Gagal mengunggah: '+((e&&e.message)||'coba lagi')}}
+function fld(i,l,v,t){return `<label for="e_${i}">${l}</label><input class="f" id="e_${i}" type="${t||'text'}" value="${esc(String(v))}">`}
+function editM(id){if(!mod)return;const x=D.find(v=>v.id===id);
+$('modal').innerHTML=`<div class="mb"><h2 id="mt">Ubah destinasi</h2>${fld('n','Nama',x.n)}${fld('r','Lokasi',x.r)}<div class="two"><div>${fld('c','Kategori',x.c)}</div><div>${fld('p','Harga tiket',x.p)}</div><div>${fld('s','Rating (0–5)',x.s,'number')}</div><div>${fld('b','Waktu terbaik',x.best)}</div></div>${fld('u','Durasi',x.dur)}${fld('m','Tautan Google Maps (https://…, kosongkan untuk pencarian otomatis)',x.map||'','url')}<label for="e_d">Deskripsi</label><textarea class="f" id="e_d" rows="4">${esc(x.d)}</textarea><label for="e_h">Aktivitas (satu per baris)</label><textarea class="f" id="e_h" rows="3">${esc(x.h.join('\n'))}</textarea><div id="phs"></div><div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="saveD('${id}')">Simpan perubahan</button><button class="btn ghost" onclick="closeM()">Batal</button><button class="btn ghost danger" style="margin-left:auto" onclick="delD('${id}')">Hapus</button></div></div>`;ed={photo:x.photo||'',gal:[...(x.gal||[])],ar:x.ar||'3/2',px:fp(x.px),py:fp(x.py)};phRender();$('mbg').classList.add('on')}
+function saveD(id){if(!mod)return;const x=D.find(v=>v.id===id),g=k=>$('e_'+k).value.trim();
+if(!g('n')){toast('Nama tidak boleh kosong');return}
+if(g('m')&&!/^https:\/\//i.test(g('m'))){toast('Tautan Maps harus diawali https://');return}x.map=g('m');x.photo=ed.photo;x.gal=ed.gal;x.ar=ed.ar;x.px=ed.px;x.py=ed.py;x.n=g('n');x.r=g('r');x.c=g('c')||'Lainnya';x.p=g('p')||'Gratis';x.s=Math.min(5,Math.max(0,parseFloat(g('s'))||0));x.best=g('b');x.dur=g('u');x.d=g('d');x.h=g('h').split('\n').map(s=>s.trim()).filter(Boolean);
+closeM();persist([id]);toast('Perubahan disimpan')}
+function delD(id){if(!mod)return;if(!$('cf')){const b=document.querySelector('#modal .danger');b.id='cf';b.textContent='Klik lagi untuk menghapus';return}
+D.splice(D.findIndex(v=>v.id===id),1);ev=ev.filter(e=>e.dest!==id);save();closeM();persist([],[id]);toast('Destinasi dihapus')}
+function addD(){if(!mod)return;const id='d'+Date.now();D.unshift({id,n:'Destinasi baru',r:'',c:'Alam',s:4.5,p:'Gratis',best:'',dur:'',t:['lake','mount','islands','terrace'][D.length%4],cl:['#2d6f8f','#9fd3c7','#f6f0c8'],d:'Tulis deskripsi di sini.',h:[],o:Math.min(0,...D.map(v=>v.o||0))-1});persist([id]);editM(id)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+function show(v){$('explore').hidden=v!=='explore';$('plan').hidden=v!=='plan';
+$('tabA').setAttribute('aria-selected',v==='explore');$('tabB').setAttribute('aria-selected',v==='plan');
+if(v==='plan')cal();window.scrollTo(0,0)}
+function plan(id){closeM();$('fd').value=id;show('plan');toast('Pilih tanggal, lalu simpan jadwal')}
+function cal(){
+$('mon').textContent=MN[view.getMonth()]+' '+view.getFullYear();
+const first=(view.getDay()+6)%7,n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate(),t=iso(new Date());let h='';
+for(let i=0;i<first;i++)h+='<span></span>';
+for(let d=1;d<=n;d++){const k=iso(new Date(view.getFullYear(),view.getMonth(),d)),has=ev.some(e=>e.date===k);
+h+=`<button class="day${k===t?' today':''}${k===sel?' sel':''}" onclick="sel='${k}';cal()" aria-label="${d} ${MN[view.getMonth()]}">${d}${has?'<i class="dot"></i>':''}</button>`}
+$('days').innerHTML=h;
+const p=sel.split('-');$('selLbl').textContent=+p[2]+' '+MN[p[1]-1]+' '+p[0];
+const l=ev.filter(e=>e.date===sel).sort((a,b)=>a.time.localeCompare(b.time));
+$('evs').innerHTML=l.length?l.map(e=>{const x=D.find(v=>v.id===e.dest);return`<div class="ev"><div class="t">${e.time}</div><div class="i"><b>${x.n}</b><small>${x.r}</small>${e.note?`<small>${esc(e.note)}</small>`:''}</div><button class="del" onclick="delEv(${e.id})" aria-label="Hapus jadwal">×</button></div>`}).join(''):'<p style="color:var(--mute);margin:0">Belum ada jadwal di tanggal ini. Isi formulir di bawah untuk menambah.</p>';
+$('cnt').textContent=ev.length?'('+ev.length+')':''}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function nav(n){view.setMonth(view.getMonth()+n);cal()}
+function goToday(){view=new Date();view.setDate(1);sel=iso(new Date());cal()}
+function save(){try{localStorage.setItem('jn-ev',JSON.stringify(ev))}catch(e){}}
+function addEv(){ev.push({id:Date.now(),date:sel,time:$('ft').value||'08:00',dest:$('fd').value,note:$('fn').value.trim()});$('fn').value='';save();cal();toast('Jadwal disimpan')}
+function delEv(id){ev=ev.filter(e=>e.id!==id);save();cal();toast('Jadwal dihapus')}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
+$('q').addEventListener('input',e=>{q=e.target.value.toLowerCase();render()});
+let pcoll=null;const PH={},PQ={};
+function getPh(id){if(PH[id])return Promise.resolve(PH[id]);if(!pcoll)return Promise.resolve('');return PQ[id]||(PQ[id]=new Promise(res=>{let off=null,done=false;const fin=v=>{if(done)return;done=true;clearTimeout(tm);try{off&&off()}catch(e){}delete PQ[id];res(v)};const tm=setTimeout(()=>fin(''),20000);
+off=pcoll.doc(id).onSnapshot(s=>{if(s.exists){PH[id]=s.data().u;fin(PH[id])}else if(!s.metadata.fromCache)fin('')},()=>fin(''));if(done){try{off()}catch(e){}}}))}
+function hydrate(){document.querySelectorAll('img[data-p]:not([src]):not([data-f])').forEach(im=>{getPh(im.dataset.p).then(u=>{if(u)im.src=u;else{im.dataset.f=1;imgFail(im)}})})}
+new MutationObserver(hydrate).observe(document.body,{childList:true,subtree:true});
+const pimg=(id,x,cls)=>`<img ${cls?`class="${cls}" `:''}data-p="${esc(id)}" data-d="${esc(x?x.id:'')}" ${PH[id]?`src="${PH[id]}" `:''}${cls==='cv'?`style="object-position:${fp(x.px)}% ${fp(x.py)}%" `:''}onerror="imgFail(this)" alt="${esc(x?x.n:'')}">`;
+function cover(x,k){return x.photo?pimg(x.photo,x,'cv'):scene(x,k)}
+function gallery(x){return x.gal&&x.gal.length?`<b>Galeri foto</b><div class="gal">${x.gal.map(i=>pimg(i,x).replace('<img ','<img onclick="zoom(this.src)" ')).join('')}</div>`:''}
+function phRender(){const t=i=>`<div class="th">${pimg(i,null)}`;$('phs').innerHTML=`<label>Foto sampul</label><div class="thumbs">${ed.photo?`${t(ed.photo)}<button class="rm" onclick="ed.photo='';phRender()" aria-label="Hapus foto sampul">×</button></div>`:'<span class="badge">Memakai ilustrasi bawaan</span>'}</div><input type="file" accept="image/*" onchange="upl(this,'c')"><label>Galeri foto detail</label><div class="thumbs">${ed.gal.map((g,i)=>`${t(g)}<button class="rm" onclick="ed.gal.splice(${i},1);phRender()" aria-label="Hapus foto">×</button></div>`).join('')}</div><input type="file" accept="image/*" multiple onchange="upl(this,'g')"><p class="badge" id="ust">Foto baru tersimpan setelah kamu klik Simpan perubahan.</p>`}
+async function toData(f){const bm=await createImageBitmap(f);let m=1100,q=.72,u;for(let i=0;i<6;i++){const s=Math.min(1,m/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);u=c.toDataURL('image/jpeg',q);if(u.length<190000)break;m*=.8;q=Math.max(.45,q-.07)}return u}
+async function upl(inp,k){if(!mod)return;const fs=[...inp.files];if(!fs.length)return;const st=$('ust');
+if(!pcoll){st.textContent='Database belum siap. Tunggu sebentar lalu coba lagi.';return}
+try{for(let n=0;n<fs.length;n++){st.textContent='Mengunggah foto '+(n+1)+' dari '+fs.length+'…';const u=await toData(fs[n]);const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await pcoll.doc(id).set({u});PH[id]=u;if(k==='c'){ed.photo=id;break}ed.gal.push(id)}
+phRender();$('ust').textContent='Foto terunggah. Klik Simpan perubahan untuk menerapkannya.'}catch(e){st.textContent='Gagal mengunggah: '+((e&&(e.code||e.message))||'coba lagi')}}
+function restoreDef(){if(!mod)return;const add=[];DEF.forEach((x,i)=>{if(!D.some(v=>v.id===x.id)){D.push({...JSON.parse(JSON.stringify(x)),o:100+i,photo:'',gal:[],map:''});add.push(x.id)}});if(!add.length){toast('Semua destinasi awal sudah ada');return}persist(add)}
+const fp=v=>Number.isFinite(v)?v:50;
+function pvUp(){const p=$('pv');if(!p)return;p.style.aspectRatio=ed.ar;p.firstElementChild.style.objectPosition=ed.px+'% '+ed.py+'%'}
+function phRender(){const t=i=>`<div class="th">${pimg(i,null)}`;const R=[['3/2','Standar 3:2'],['4/3','4:3'],['16/9','Lebar 16:9'],['1/1','Kotak 1:1'],['3/4','Potret 3:4']];
+$('phs').innerHTML=`<label>Foto sampul</label>${ed.photo?`<div id="pv" style="aspect-ratio:${ed.ar};max-width:340px;overflow:hidden;border-radius:12px;position:relative;margin:6px 0"><img data-p="${esc(ed.photo)}" ${PH[ed.photo]?`src="${PH[ed.photo]}"`:''} style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${ed.px}% ${ed.py}%" alt=""></div><label for="e_ar">Rasio kartu</label><select id="e_ar" class="f" onchange="ed.ar=this.value;pvUp()">${R.map(([v,l])=>`<option value="${v}"${v===ed.ar?' selected':''}>${l}</option>`).join('')}</select><label for="e_px">Posisi foto: kiri–kanan</label><input type="range" id="e_px" min="0" max="100" value="${ed.px}" oninput="ed.px=+this.value;pvUp()" style="width:100%"><label for="e_py">Posisi foto: atas–bawah</label><input type="range" id="e_py" min="0" max="100" value="${ed.py}" oninput="ed.py=+this.value;pvUp()" style="width:100%"><button class="btn ghost sm danger" style="margin:8px 0" onclick="ed.photo='';phRender()">Hapus foto sampul</button>`:'<div class="badge">Memakai ilustrasi bawaan</div>'}<label>${ed.photo?'Ganti foto sampul':'Unggah foto sampul'}</label><input type="file" accept="image/*" onchange="upl(this,'c')"><label>Galeri foto detail</label><div class="thumbs">${ed.gal.map((g,i)=>`${t(g)}<button class="rm" onclick="ed.gal.splice(${i},1);phRender()" aria-label="Hapus foto">×</button></div>`).join('')}</div><input type="file" accept="image/*" multiple onchange="upl(this,'g')"><p class="badge" id="ust">Foto baru tersimpan setelah kamu klik Simpan perubahan.</p>`}
+async function quickAdd(id,inp){if(!mod)return;const fs=[...inp.files];inp.value='';if(!fs.length)return;if(!pcoll){toast('Database belum siap, coba lagi');return}const x=D.find(v=>v.id===id);toast('Mengunggah foto…');
+try{x.gal=x.gal||[];for(const f of fs){const u=await toData(f);const pid='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await pcoll.doc(pid).set({u});PH[pid]=u;x.gal.push(pid)}persist([id]);openM(id)}catch(e){toast('Gagal mengunggah foto ('+((e&&(e.code||e.message))||'error')+')')}}
+const MNS={id:MN.slice(),en:['January','February','March','April','May','June','July','August','September','October','November','December'],ar:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']};
+const T={'Destinasi':['Destinations','الوجهات'],'Jadwal':['Schedule','الجدول'],'Mode: Guest':['Mode: Guest','وضع الضيف'],'Mode: Moderator (keluar)':['Mode: Moderator (exit)','وضع المشرف (خروج)'],'Bahasa':['Language','اللغة'],
+'Temukan tempat yang layak dikunjungi.':['Find places worth visiting.','اكتشف أماكن تستحق الزيارة.'],
+'Pilih destinasi favorit dari seluruh Indonesia, baca ringkasannya, lalu atur sendiri tanggal keberangkatan di kalender.':['Pick your favorite destinations across Indonesia, read the summary, then set your own travel dates in the calendar.','اختر وجهاتك المفضلة من أنحاء إندونيسيا، واقرأ نبذة عنها، ثم حدّد مواعيد رحلتك بنفسك في التقويم.'],
+'Cari nama atau daerah…':['Search by name or region…','ابحث بالاسم أو المنطقة…'],'Cari destinasi':['Search destinations','ابحث عن وجهة'],
+'+ Tambah destinasi':['+ Add destination','+ إضافة وجهة'],'Pulihkan destinasi awal':['Restore default destinations','استعادة الوجهات الأصلية'],'Cadangkan (unduh)':['Back up (download)','نسخ احتياطي (تنزيل)'],'Pulihkan cadangan':['Restore backup','استعادة النسخة الاحتياطية'],
+'Mode moderator: kamu bisa mengubah harga dan data destinasi.':['Moderator mode: you can edit prices and destination details.','وضع المشرف: يمكنك تعديل الأسعار وبيانات الوجهات.'],
+'Semua':['All','الكل'],'Gunung':['Mountain','جبال'],'Budaya':['Culture','ثقافة'],'Pantai':['Beach','شواطئ'],'Alam':['Nature','طبيعة'],'Lainnya':['Other','أخرى'],
+'Detail':['Details','التفاصيل'],'Jadwalkan':['Schedule','جدولة'],'Ubah':['Edit','تعديل'],'Gratis':['Free','مجاني'],
+'Tidak ada destinasi yang cocok. Coba kata kunci lain.':['No matching destinations. Try another keyword.','لا توجد وجهات مطابقة. جرّب كلمة أخرى.'],
+'Tiket':['Ticket','التذكرة'],'Waktu terbaik':['Best time','أفضل وقت'],'Durasi':['Duration','المدة'],'Rating':['Rating','التقييم'],'Yang bisa dilakukan':['Things to do','ما يمكنك فعله'],'Jadwalkan kunjungan':['Schedule a visit','جدولة زيارة'],
+'Lihat di Google Maps':['View on Google Maps','عرض على خرائط Google'],'Ubah data':['Edit details','تعديل البيانات'],'+ Tambah foto':['+ Add photos','+ إضافة صور'],'Galeri foto':['Photo gallery','معرض الصور'],'Tutup':['Close','إغلاق'],
+'Hari ini':['Today','اليوم'],'Sen':['Mon','اثن'],'Sel':['Tue','ثلا'],'Rab':['Wed','أرب'],'Kam':['Thu','خمي'],'Jum':['Fri','جمع'],'Sab':['Sat','سبت'],'Min':['Sun','أحد'],
+'Bulan sebelumnya':['Previous month','الشهر السابق'],'Bulan berikutnya':['Next month','الشهر التالي'],'Hapus jadwal':['Delete event','حذف الموعد'],
+'Tambah jadwal':['Add to schedule','إضافة موعد'],'Jam':['Time','الوقت'],'Catatan':['Notes','ملاحظات'],'Contoh: pesan tiket, bawa jaket':['e.g. book tickets, bring a jacket','مثال: احجز التذاكر، أحضر سترة'],'Simpan jadwal':['Save event','حفظ الموعد'],
+'Belum ada jadwal di tanggal ini. Isi formulir di bawah untuk menambah.':['Nothing scheduled on this date. Use the form below to add one.','لا توجد مواعيد في هذا التاريخ. استخدم النموذج أدناه للإضافة.'],
+'Masuk sebagai moderator':['Sign in as moderator','الدخول كمشرف'],'Masukkan PIN moderator untuk mengubah data.':['Enter the moderator PIN to edit data.','أدخل رمز PIN الخاص بالمشرف لتعديل البيانات.'],'Masuk':['Sign in','دخول'],'Batal':['Cancel','إلغاء'],'PIN salah. Coba lagi.':['Wrong PIN. Try again.','رمز PIN خاطئ. حاول مرة أخرى.'],
+'Ubah destinasi':['Edit destination','تعديل الوجهة'],'Nama':['Name','الاسم'],'Lokasi':['Location','الموقع'],'Kategori':['Category','الفئة'],'Harga tiket':['Ticket price','سعر التذكرة'],'Rating (0–5)':['Rating (0–5)','التقييم (0–5)'],
+'Tautan Google Maps (https://…, kosongkan untuk pencarian otomatis)':['Google Maps link (https://…, leave empty for automatic search)','رابط خرائط Google (https://…، اتركه فارغًا للبحث التلقائي)'],
+'Deskripsi':['Description','الوصف'],'Aktivitas (satu per baris)':['Activities (one per line)','الأنشطة (نشاط في كل سطر)'],
+'Foto sampul':['Cover photo','صورة الغلاف'],'Rasio kartu':['Card ratio','نسبة البطاقة'],'Standar 3:2':['Standard 3:2','قياسي 3:2'],'Lebar 16:9':['Wide 16:9','عريض 16:9'],'Kotak 1:1':['Square 1:1','مربع 1:1'],'Potret 3:4':['Portrait 3:4','طولي 3:4'],
+'Posisi foto: kiri–kanan':['Photo position: left–right','موضع الصورة: يسار–يمين'],'Posisi foto: atas–bawah':['Photo position: top–bottom','موضع الصورة: أعلى–أسفل'],
+'Hapus foto sampul':['Remove cover photo','حذف صورة الغلاف'],'Hapus foto':['Remove photo','حذف الصورة'],'Ganti foto sampul':['Replace cover photo','استبدال صورة الغلاف'],'Unggah foto sampul':['Upload cover photo','رفع صورة الغلاف'],'Galeri foto detail':['Detail photo gallery','معرض صور التفاصيل'],
+'Foto baru tersimpan setelah kamu klik Simpan perubahan.':['New photos are saved when you click Save changes.','تُحفظ الصور الجديدة بعد النقر على حفظ التغييرات.'],'Memakai ilustrasi bawaan':['Using the default illustration','يستخدم الرسم التوضيحي الافتراضي'],
+'Simpan perubahan':['Save changes','حفظ التغييرات'],'Hapus':['Delete','حذف'],'Klik lagi untuk menghapus':['Click again to delete','انقر مرة أخرى للحذف'],
+'Pilih tanggal, lalu simpan jadwal':['Pick a date, then save the event','اختر تاريخًا ثم احفظ الموعد'],'Jadwal disimpan':['Event saved','تم حفظ الموعد'],'Jadwal dihapus':['Event deleted','تم حذف الموعد'],'Mode Guest aktif':['Guest mode on','تم تفعيل وضع الضيف'],'Mode Moderator aktif':['Moderator mode on','تم تفعيل وضع المشرف'],'Nama tidak boleh kosong':['Name cannot be empty','لا يمكن ترك الاسم فارغًا'],'Tautan Maps harus diawali https://':['The Maps link must start with https://','يجب أن يبدأ رابط الخريطة بـ https://'],'Perubahan disimpan':['Changes saved','تم حفظ التغييرات'],'Destinasi dihapus':['Destination deleted','تم حذف الوجهة'],
+'Tersimpan & dibagikan ke semua pengunjung':['Saved and shared with all visitors','تم الحفظ والمشاركة مع جميع الزوار'],'Data belum selesai dimuat. Coba lagi sebentar lagi.':['Data is still loading. Try again shortly.','لا تزال البيانات قيد التحميل. حاول بعد قليل.'],'Cadangan siap. Simpan ke Google Drive-mu.':['Backup ready. Save it to your Google Drive.','النسخة الاحتياطية جاهزة. احفظها في Google Drive.'],'Cadangan dibatalkan':['Backup cancelled','تم إلغاء النسخ الاحتياطي'],'File cadangan tidak valid':['Invalid backup file','ملف النسخة الاحتياطية غير صالح'],'Cadangan dipulihkan':['Backup restored','تمت استعادة النسخة الاحتياطية'],'Unduhan tidak tersedia di sini':['Downloads are not available here','التنزيل غير متاح هنا'],
+'Database belum siap. Tunggu sebentar lalu coba lagi.':['Database not ready. Wait a moment and try again.','قاعدة البيانات غير جاهزة. انتظر قليلًا ثم حاول مجددًا.'],'Database belum siap, coba lagi':['Database not ready, try again','قاعدة البيانات غير جاهزة، حاول مجددًا'],'Foto terunggah. Klik Simpan perubahan untuk menerapkannya.':['Photo uploaded. Click Save changes to apply it.','تم رفع الصورة. انقر على حفظ التغييرات لتطبيقها.'],'Semua destinasi awal sudah ada':['All default destinations already exist','جميع الوجهات الأصلية موجودة بالفعل'],'Foto tidak dapat dimuat':['Photo could not be loaded','تعذّر تحميل الصورة'],'Mengunggah foto…':['Uploading photos…','جارٍ رفع الصور…']};
+const MO={Mei:['May','مايو'],Agu:['Aug','أغسطس'],Okt:['Oct','أكتوبر'],Des:['Dec','ديسمبر'],Jan:['Jan','يناير'],Feb:['Feb','فبراير'],Mar:['Mar','مارس'],Apr:['Apr','أبريل'],Jun:['Jun','يونيو'],Jul:['Jul','يوليو'],Sep:['Sep','سبتمبر'],Nov:['Nov','نوفمبر']};
+let lang='id';const OT=new WeakMap(),AT=new WeakMap();
+function dyn(k,s){const e=lang==='en',R=(a,b)=>s.replace(k,e?a:b);let m;
+if(m=k.match(/^Mengunggah foto (\d+) dari (\d+)…$/))return R(`Uploading photo ${m[1]} of ${m[2]}…`,`جارٍ رفع الصورة ${m[1]} من ${m[2]}…`);
+if(m=k.match(/^Gagal mengunggah(?: foto)?[:\s(]+(.*?)\)?$/))return R('Upload failed: '+m[1],'فشل الرفع: '+m[1]);
+if(m=k.match(/^Gagal menyimpan ke database \((.*)\)/))return R(`Could not save to the database (${m[1]}). Only the page owner can save.`,`تعذّر الحفظ في قاعدة البيانات (${m[1]}). مالك الصفحة فقط يستطيع الحفظ.`);
+if(k==='Setengah hari')return R('Half day','نصف يوم');
+if(m=k.match(/^([\d–-]+) hari$/))return R(m[1]==='1'?'1 day':m[1]+' days',m[1]==='1'?'يوم واحد':m[1]+' أيام');
+if(/^(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)(\s*[–-]\s*(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des))?$/.test(k))return R(k.replace(/[A-Za-z]{3}/g,t=>MO[t][0]),k.replace(/[A-Za-z]{3}/g,t=>MO[t][1]));return s}
+function tx(s){const k=s.trim();if(Object.prototype.hasOwnProperty.call(T,k))return s.replace(k,T[k][lang==='en'?0:1]);return dyn(k,s)}
+function i18n(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)||!n.nodeValue.trim()?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const ns=[];while(w.nextNode())ns.push(w.currentNode);
+for(const n of ns){const o=OT.has(n)?OT.get(n):n.nodeValue,r=lang==='id'?o:tx(o);if(r!==n.nodeValue){OT.set(n,o);n.nodeValue=r}}
+document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>{const m=AT.get(el)||{};for(const a of ['placeholder','aria-label','title']){if(!el.hasAttribute(a))continue;const o=a in m?m[a]:el.getAttribute(a),r=lang==='id'?o:tx(o);if(r!==el.getAttribute(a)){m[a]=o;el.setAttribute(a,r)}}AT.set(el,m)})}
+function setLang(l){lang=l;try{localStorage.setItem('jn-lang',l)}catch(e){}const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';MN=MNS[l];$('langSel').value=l;render();cal();i18n()}
+let i18nQ=false;new MutationObserver(()=>{if(lang!=='id'&&!i18nQ){i18nQ=true;requestAnimationFrame(()=>{i18nQ=false;i18n()})}}).observe(document.body,{childList:true,subtree:true});
+setTimeout(()=>{let l='id';try{l=localStorage.getItem('jn-lang')||''}catch(e){}if(!MNS[l]){const n=(navigator.language||'id').slice(0,2);l=n==='ar'||n==='en'?n:'id'}if(l!=='id')setLang(l);else $('langSel').value='id'},0);
+const LPH={doc:id=>({set:async d=>{localStorage.setItem('jn-ph-'+id,d.u)},onSnapshot:cb=>{let u='';try{u=localStorage.getItem('jn-ph-'+id)||''}catch(e){}setTimeout(()=>cb({exists:!!u,data:()=>({u}),metadata:{fromCache:false}}),0);return()=>{}}})};
+if(!(window.claude&&claude.use))pcoll=LPH;
+try{window.claude&&claude.use('db').then(d=>{if(!d){pcoll=LPH;hydrate();return}coll=d.collection('destinations');pcoll=d.collection('photos');hydrate();coll.onSnapshot(s=>{if(s.metadata.fromCache&&s.empty)return;remoteEmpty=s.empty;if(!s.empty)D.splice(0,D.length,...s.docs.map(x=>JSON.parse(JSON.stringify(x.data()))).sort((a,b)=>(a.o||0)-(b.o||0)));fillSel();render();cal()},()=>{})}).catch(()=>{if(!pcoll)pcoll=LPH})}catch(e){pcoll=pcoll||LPH}
+function fillSel(){const v=$('fd').value;$('fd').innerHTML=D.map(x=>`<option value="${x.id}">${x.n}</option>`).join('');if(D.some(x=>x.id===v))$('fd').value=v}
+try{const sv=JSON.parse(localStorage.getItem('jn-data')||'null');if(Array.isArray(sv)&&sv.length)D.splice(0,D.length,...sv)}catch(e){}
+fillSel();
+try{ev=JSON.parse(localStorage.getItem('jn-ev')||'[]')}catch(e){ev=[]}
+render();cal();
+</script>
+</body>
+</html>
